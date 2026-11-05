@@ -1,0 +1,37 @@
+[project]
+name = "deepchecks-demo"
+version = "2026.1.0"
+description = "SE4AI lab: data quality assurance with Deepchecks"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "deepchecks[vision]==0.19.1",
+    "torch",
+    "torchvision>=0.11.3",
+    "jupyterlab",
+    "ipywidgets",
+    # plotly >= 6 needs anywidget to render the interactive FigureWidgets used by Deepchecks
+    "anywidget",
+
+    # --- Compatibility pins for Deepchecks 0.19.1 (last release: Dec 2024) ---
+    # Deepchecks imports `pkg_resources`, removed from setuptools 81
+    "setuptools<80.9",
+    # Deepchecks uses the `max_error` scorer, removed in scikit-learn 1.8
+    "scikit-learn<1.8",
+    # Deepchecks use aliases removed in NumPy 2 (e.g., `np.Inf`)
+    "numpy<2",
+]
+
+[tool.uv]
+package = false
+
+# CPU-only PyTorch wheels on Linux/Windows (avoids multi-GB CUDA downloads);
+# macOS uses the regular PyPI wheels.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]

@@ -2,7 +2,8 @@
 
 EuroSAT_data.zip
 EuroSAT/
-.python-version
+data/
+QA_suite_report.html
 
 
 # ====================================================
